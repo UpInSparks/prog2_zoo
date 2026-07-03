@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
@@ -13,7 +12,7 @@ import zoo.animal.Mammal;
 import zoo.animal.Bird;
 import zoo.animal.Fish;
 import zoo.animal.Reptile;
-import zoo.enclosure.Enclosure;
+import zoo.Enclosure.Enclosure;
 
 public class Zoo {
     // Aufgabe 2 Logging
@@ -154,4 +153,23 @@ public class Zoo {
             default -> "Unknown";
         };
     }
+    public java.util.Optional<Animal> findAnimalByName(String animalName) {
+        LOGGER.info("findAnimalByName aufgerufen für Tier-Name: " + animalName);
+
+        java.util.Optional<Animal> foundAnimal = enclosures.stream()
+                // Nutzen der Methode aus Enclosure<T>
+                .map(enclosure -> enclosure.findAnimalByName(animalName)) // Stream<Optional<?>>
+                .flatMap(java.util.Optional::stream)                      // Filtert leere heraus und entpackt
+                .map(Animal.class::cast)                                  // Sicherer Upcast auf die Basisklasse Animal
+                .findFirst();
+
+        if (foundAnimal.isEmpty()) {
+            LOGGER.warning("Kein Tier mit dem Namen '" + animalName + "' im gesamten Zoo gefunden!");
+        } else {
+            LOGGER.fine("Tier '" + animalName + "' erfolgreich im Zoo lokalisiert.");
+        }
+
+        return foundAnimal;
+    }
+
 }

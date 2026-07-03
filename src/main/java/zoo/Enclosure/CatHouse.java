@@ -1,5 +1,6 @@
 package zoo.enclosure;
 
+import zoo.Enclosure.Enclosure;
 import zoo.animal.Cat;
 
 public class CatHouse<T extends Cat> extends Enclosure<T> {
